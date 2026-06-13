@@ -1,75 +1,126 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { ArrowRight } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+
+function scrollToSection(index) {
+  const isMobile = window.innerWidth < 1024;
+  const sections = document.querySelectorAll("section");
+
+  if (isMobile && sections[index]) {
+    sections[index].scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const scrollHeight = document.body.scrollHeight - window.innerHeight;
+  window.scrollTo({ top: (scrollHeight / 5) * index, behavior: "smooth" });
+}
 
 export default function HeroSection() {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <section className="min-w-screen h-screen flex items-center -mt-20  justify-center px-6 md:px-12 lg:px-16 pt-1">
-      <div className="max-w-7xl w-full mt-1 flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+    <section className="relative flex h-screen min-w-screen shrink-0 items-center overflow-hidden bg-background px-6 pt-20 lg:px-14 lg:pt-16">
+      {/* soft background */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-primary/8 blur-[100px]" />
+        <div className="absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-accent/6 blur-[100px]" />
+      </div>
+
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+        {/* text */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex-1 text-center lg:text-left"
+          initial={reducedMotion ? false : { opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="flex-1 text-center lg:max-w-xl lg:text-left"
         >
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="text-primary font-mono text-sm md:text-base mb-4 tracking-wide"
-          >
-            Hello, I&apos;m
-          </motion.p>
-          <h1 className="text-4xl md:text-6xl lg:text-8xl font-bold mb-6 text-balance leading-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-            Waseque Arafat
-          </h1>
-          <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground mb-10 max-w-2xl text-pretty leading-relaxed mx-auto lg:mx-0">
-            I'm a Frontend Developer craft beautiful digital experiences with a focus on design, animation, and user interaction.
+          <p className="mb-3 font-mono text-sm tracking-widest text-primary uppercase">
+            Portfolio 2025
           </p>
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 10px 40px rgba(0,0,0,0.1)" }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 md:px-10 py-4 md:py-5 rounded-full font-medium hover:bg-primary/90 transition-all shadow-lg"
-          >
-        
-            View My Work
-          
-            <ArrowRight className="w-5 h-5" />
-          </motion.button>
+
+          <h1 className="text-5xl font-black leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl xl:text-8xl">
+            Waseque
+            <br />
+            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              Arafat
+            </span>
+          </h1>
+
+          <p className="mt-5 text-lg font-medium text-foreground/80 sm:text-xl">
+            Frontend &amp; Shopify Developer
+          </p>
+
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            I design and build fast, polished web experiences — from animated React apps to
+            conversion-focused Shopify stores.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <button
+              type="button"
+              onClick={() => scrollToSection(2)}
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            >
+              See my work
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection(4)}
+              className="inline-flex items-center gap-2 rounded-full border border-foreground/20 px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5"
+            >
+              Get in touch
+            </button>
+          </div>
+
+          <div className="mt-10 flex items-center justify-center gap-6 text-sm text-muted-foreground lg:justify-start">
+            <span>
+              <strong className="text-foreground">50+</strong> projects
+            </span>
+            <span className="h-4 w-px bg-border" />
+            <span>
+              <strong className="text-foreground">15+</strong> clients
+            </span>
+            <span className="h-4 w-px bg-border" />
+            <span>
+              <strong className="text-foreground">1+</strong> year
+            </span>
+          </div>
         </motion.div>
 
+        {/* photo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="flex-1 flex justify-center"
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="relative shrink-0"
         >
-          <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[500px] lg:h-[500px]">
-            <motion.div
-              animate={{
-                rotate: [0, 5, -5, 0],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "easeInOut",
-              }}
-              className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-full blur-3xl"
-            />
-            <Image
-              src="/okk.png"
-              alt="Profile"
-              width={500}
-              height={500}
-              className="relative rounded-full object-cover border-4 border-primary/20 shadow-2xl"
-              priority
-            />
+          <div className="relative h-72 w-72 sm:h-80 sm:w-80 lg:h-[420px] lg:w-[420px]">
+            {/* ring decoration */}
+            <div className="absolute -inset-3 rounded-full border border-primary/20" />
+            <div className="absolute -inset-6 rounded-full border border-dashed border-primary/10" />
+
+            <div className="relative h-full w-full overflow-hidden rounded-full shadow-2xl shadow-primary/10 ring-4 ring-background">
+              <Image
+                src="/okk.png"
+                alt="Waseque Arafat"
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 1024px) 320px, 420px"
+              />
+            </div>
+
+            {/* status badge */}
+            <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-foreground/10 bg-background px-4 py-2 text-xs font-medium shadow-lg">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Open to opportunities
+            </div>
           </div>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
