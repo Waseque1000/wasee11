@@ -61,7 +61,7 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className="fixed top-10 left-1/2 -translate-x-1/2 z-50 bg-card/90 backdrop-blur-lg border border-border/50 rounded-full px-8 py-4 shadow-lg hidden lg:block">
+      <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-card/90 backdrop-blur-lg border border-border/50 rounded-full px-8 py-4 shadow-lg hidden lg:block">
         <ul className="flex items-center gap-10">
           {sections.map((section, index) => (
             <li key={section}>

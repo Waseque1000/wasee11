@@ -125,3 +125,25 @@
     scroll-behavior: smooth;
   }
 }
+
+@keyframes skills-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.skills-marquee {
+  animation: skills-marquee 28s linear infinite;
+}
+
+.projects-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.projects-scroll::-webkit-scrollbar {
+  display: none;
+}

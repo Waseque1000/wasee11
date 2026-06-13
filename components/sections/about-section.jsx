@@ -3,7 +3,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 export default function AboutSection() {
   return (
     // relative min-w-[100vw] min-h-screen md:pt-20 pt-20 bg-red-500
-    <section className="relative min-w-screen   pt-20 md:pt-20 bg-secondary/20  ">
+    <section className="relative min-w-screen  bg-secondary/20  ">
       {/* gradient backdrop */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="hidden sm:block absolute left-[-20%] top-[-10%] h-[420px] w-[420px] rounded-full bg-primary/15 blur-3xl" />
